@@ -1,0 +1,58 @@
+# Compilation Guide
+This guide is going to explain how to build the project.
+
+## Requirements
+You are going to need some minimal dependencies in order to build the code base.
+* Compiler with support for *C++17*.
+* [Git](https://git-scm.com/).
+* [Conan](https://conan.io/).
+* [CMake](https://cmake.org/).
+
+## Build
+#### Get the source code
+* Download the source code as repository via git:
+~~~~
+git clone https://github.com/BiagioFesta/aimaze2.git
+~~~~
+
+#### Add `Conan` Remote
+ * Add external remote to `conan`:
+~~~
+conan remote add public-conan https://api.bintray.com/conan/bincrafters/public-conan
+~~~
+
+### Compilation with `CMake`
+  * Checkout the root directory of the project:
+~~~~
+cd aimaze2
+~~~~
+
+  * Create a convenient build directory:
+~~~~
+mkdir build
+~~~~
+~~~
+cd build
+~~~~
+
+  * Install libraries dependencies (you can change the `build_type` to `Debug`). 
+Be careful, by default `Conan` is going to use `stdlibc++` (default C++ library on GNU compiler). The project does not support this old ABI interface. So you should add the directive `--settings compiler.libcxx=libstdc++11`.
+~~~~
+conan install --settings build_type=Release --build=missing ..
+~~~~
+
+  * Generate build files with `CMake` with the following configuration definitions:
+     *  `-DCMAKE_BUILD_TYPE`:
+        * `Debug`.
+        * `Release`.
+~~~
+cmake -DCMAKE_BUILD_TYPE=Release ..
+~~~
+
+  * Build the source codes (if you build with `Visual Studio` you need to specify `--config` directive):
+~~~
+cmake --build . --config Release
+~~~
+
+## Conclusions
+Your executables will be compiled in the directory `build/bin`.
